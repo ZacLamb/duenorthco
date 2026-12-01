@@ -1,0 +1,75 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<section class="hero">
+  <%- include('partials/img', {k: 'main-area-2', cls: 'hero-bg', eager: true}) %>
+  <div class="wrap hero-inner">
+    <p class="eyebrow light">Design-Build &amp; Construction · Jupiter, FL</p>
+    <h1>Custom homes and major renovations, built with discipline.</h1>
+    <p class="lede">Due North Co. plans, permits and builds ground-up homes and full-gut renovations across Jupiter, Tequesta, Palm Beach Gardens and South Florida — with clear budgets, defined timelines and one principal accountable from start to finish.</p>
+    <div class="hero-actions"><a class="btn btn-brass" href="/contact">Start Your Project</a><a class="btn btn-ghost" href="/portfolio/marlberry-residence">See the Marlberry Residence</a></div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap trust-row">
+  <div><strong>Since 2015</strong><span>Residential development &amp; construction experience</span></div>
+  <div><strong>Builder + investor</strong><span>We underwrite every project like it's our own</span></div>
+  <div><strong><%= towns.length %> communities</strong><span>Northern Palm Beach &amp; Martin counties</span></div>
+  <div><strong>One point of contact</strong><span>The principal is on site and answerable</span></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div>
+    <p class="eyebrow">Our philosophy</p>
+    <h2>“<%= site.motto %>”</h2>
+    <p>Due North Co. is a Jupiter-based construction and real estate development company. We build for ourselves, for our clients and for our partners — and we use the same disciplined approach on every one of them, from acquisition through final walkthrough.</p>
+    <p>That means a budget built bottom-up before work begins, a schedule you can see, careful attention to the details nobody notices until they go wrong, and direct accountability when decisions need to be made.</p>
+    <a class="link-arrow" href="/about">Meet Tim Huhn, Principal</a>
+  </div>
+  <%- include('partials/img', {k: 'kitchen-1', cls: 'tall'}) %>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">What we do</p><h2>Construction services in Jupiter &amp; South Florida</h2><p>From the first lot walk to the final punch list — and, for investors, from underwriting to sale.</p></div>
+  <div class="cards"><% services.forEach((s, i) => { %>
+    <a class="card" href="/services/<%= s.slug %>"><span class="num"><%= String(i + 1).padStart(2, '0') %></span><h3><%= s.name %></h3><p><%= s.short %></p><span class="link-arrow">Learn more</span></a>
+  <% }) %></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Featured project</p><h2>Marlberry Residence · Jupiter, FL</h2><p><%= projects.featured.summary %></p></div>
+  <div class="mosaic">
+    <%- include('partials/img', {k: 'kitchen-4', cls: 'm1'}) %><%- include('partials/img', {k: 'primary-bath-2', cls: 'm2'}) %><%- include('partials/img', {k: 'living-1', cls: 'm3'}) %><%- include('partials/img', {k: 'hall-bath-1', cls: 'm4'}) %>
+  </div>
+  <p class="center"><a class="btn btn-dark" href="/portfolio/marlberry-residence">View the full project</a></p>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">How we work</p><h2>A clear path from idea to keys</h2></div>
+  <ol class="steps">
+    <li><h3>Feasibility</h3><p>Lot or home walkthrough, zoning, flood zone, community rules and a realistic budget range.</p></li>
+    <li><h3>Design &amp; preconstruction</h3><p>We price the design as it develops, so the plans match the number.</p></li>
+    <li><h3>Permitting</h3><p>Community approvals, building permits and any coastal permits — mapped into the schedule.</p></li>
+    <li><h3>Construction</h3><p>Managed trades, on-site oversight and regular updates on cost and schedule.</p></li>
+    <li><h3>Completion</h3><p>Punch list, closeout and a home you're proud to walk into.</p></li>
+  </ol>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Where we build</p><h2>Serving Jupiter and the surrounding coast</h2><p>Each town has its own building department, design rules and coastal realities. Here's how we approach each one.</p></div>
+  <ul class="town-grid"><% towns.forEach(t => { %><li><a href="/service-areas/<%= t.slug %>"><strong><%= t.name %></strong><span><%= t.county %></span></a></li><% }) %></ul>
+</div></section>
+
+<section class="section alt"><div class="wrap split">
+  <div>
+    <p class="eyebrow">For investors &amp; landowners</p>
+    <h2>A builder that underwrites like an investor</h2>
+    <p>Every opportunity is modeled against real costs, financing, market conditions and projected returns before an offer is made or capital is committed. If you own land or are evaluating a deal, we can tell you plainly whether it pencils — and then build it.</p>
+    <a class="link-arrow" href="/services/real-estate-development">Acquisitions &amp; development</a> &nbsp; <a class="link-arrow" href="/services/spec-home-construction">Spec homes</a>
+  </div>
+  <div class="resource-box">
+    <p class="eyebrow">From the resource center</p>
+    <% articles.forEach(a => { %><a class="res-link" href="/resources/<%= a.slug %>"><strong><%= a.title %></strong><span><%= a.description %></span></a><% }) %>
+  </div>
+</div></section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

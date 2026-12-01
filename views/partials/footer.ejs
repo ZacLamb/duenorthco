@@ -1,0 +1,18 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo light" href="/"><%- include('logo') %><span class="logo-word">Due North <em>Co.</em></span></a>
+      <p>Ground-up construction, major renovations, acquisitions and real estate development throughout South Florida.</p>
+      <address><%= site.street %><br><%= site.city %>, <%= site.region %> <%= site.zip %><br><a href="<%= site.phoneHref %>"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a></address>
+    </div>
+    <div><h3>Services</h3><ul><% services.forEach(s => { %><li><a href="/services/<%= s.slug %>"><%= s.name %></a></li><% }) %></ul></div>
+    <div><h3>Service Areas</h3><ul class="cols2"><% towns.forEach(t => { %><li><a href="/service-areas/<%= t.slug %>"><%= t.name %>, FL</a></li><% }) %></ul></div>
+    <div><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/portfolio/marlberry-residence">Marlberry Residence</a></li><li><a href="/resources">Resource Center</a></li><li><a href="/subcontractors">Subcontractors</a></li><li><a href="/contact">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap foot-bottom"><span>© <%= year %> Due North Co. All rights reserved.</span><span class="motto">“<%= site.motto %>”</span><a href="/privacy-policy">Privacy Policy</a></div>
+</footer>
+<div class="mobile-bar"><a href="<%= site.phoneHref %>">Call</a><a href="/contact" class="hl">Start a Project</a></div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

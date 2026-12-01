@@ -1,0 +1,26 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Services','/services'],[s.name, '/services/' + s.slug]]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow"><%= s.name %> · Jupiter &amp; South Florida</p><h1><%= s.h1 %></h1><p class="lede"><%= s.short %></p>
+<div class="hero-actions"><a class="btn btn-brass" href="/contact">Talk About Your Project</a><a class="btn btn-outline" href="<%= site.phoneHref %>"><%= site.phone %></a></div></div></section>
+<section class="section"><div class="wrap split">
+  <div><% s.intro.forEach(p => { %><p><%= p %></p><% }) %>
+    <h2>What's included</h2><ul class="checks"><% s.includes.forEach(x => { %><li><%= x %></li><% }) %></ul>
+    <p class="who"><strong>Best for:</strong> <%= s.who %></p>
+  </div>
+  <aside class="side">
+    <%- include('partials/img', {k: s.slug === 'bathroom-remodeling' ? 'primary-bath-1' : s.slug === 'kitchen-remodeling' ? 'kitchen-2' : s.slug === 'whole-home-renovation' ? 'main-area-1' : s.slug === 'construction-management' ? 'mudroom' : s.slug === 'design-build' ? 'living-1' : 'kitchen-5'}) %>
+    <div class="side-box"><h3>Other services</h3><ul><% services.filter(x => x.slug !== s.slug).forEach(x => { %><li><a href="/services/<%= x.slug %>"><%= x.name %></a></li><% }) %></ul></div>
+  </aside>
+</div></section>
+<% if (s.project) { const p = projects.featured; %>
+<section class="section alt"><div class="wrap split">
+  <%- include('partials/img', {k: s.slug === 'bathroom-remodeling' ? 'hall-bath-2' : 'kitchen-3'}) %>
+  <div><p class="eyebrow">Recent work</p><h2><%= p.name %>, <%= p.location %></h2><p><%= p.summary %></p><a class="btn btn-dark" href="/portfolio/<%= p.slug %>">See the project</a></div>
+</div></section>
+<% } %>
+<section class="section"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Service areas</p><h2><%= s.name %> near you</h2><p>We provide <%= s.name.toLowerCase() %> throughout northern Palm Beach and Martin counties.</p></div>
+  <ul class="town-grid small"><% towns.forEach(t => { %><li><a href="/service-areas/<%= t.slug %>"><strong><%= s.name %> in <%= t.name %></strong><span><%= t.county %></span></a></li><% }) %></ul>
+</div></section>
+<%- include('partials/faq', {faqs: s.faqs, heading: s.name + ' FAQs'}) %>
+<%- include('partials/cta') %><%- include('partials/footer') %>

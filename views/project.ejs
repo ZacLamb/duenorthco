@@ -1,0 +1,15 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Portfolio','/portfolio'],[p.name, '/portfolio/' + p.slug]]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow"><%= p.type %> · <%= p.location %></p><h1><%= p.name %></h1><p class="lede"><%= p.summary %></p>
+<dl class="facts"><div><dt>Location</dt><dd><a href="/service-areas/jupiter-fl">Jupiter, FL</a></dd></div><div><dt>Scope</dt><dd><%= p.type %></dd></div><div><dt>Size</dt><dd><%= p.size %></dd></div><div><dt>Style</dt><dd><%= p.style %></dd></div></dl></div></section>
+<section class="section"><div class="wrap">
+  <div class="gallery"><% p.images.forEach(i => { %><%- include('partials/img', {k: i.key}) %><% }) %></div>
+</div></section>
+<section class="section alt"><div class="wrap narrow">
+  <h2>Room by room</h2>
+  <dl class="rooms"><% p.rooms.forEach(r => { %><div><dt><%= r[0] %></dt><dd><%= r[1] %></dd></div><% }) %></dl>
+  <p>The design brief was a warm, elevated coastal-modern home: clean lines, durable materials and refined storage throughout. The result gives an existing Jupiter home the feel of a new build.</p>
+  <h3>Services on this project</h3>
+  <ul class="pills links"><% p.services.forEach(sl => { const sv = svcBySlug[sl]; %><li><a href="/services/<%= sv.slug %>"><%= sv.name %></a></li><% }) %></ul>
+</div></section>
+<%- include('partials/cta', {ctaHead: 'Want results like the Marlberry Residence?'}) %><%- include('partials/footer') %>

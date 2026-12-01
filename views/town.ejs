@@ -1,0 +1,30 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Service Areas','/service-areas'],[t.name + ', FL', '/service-areas/' + t.slug]]}) %>
+<section class="page-hero town-hero"><div class="wrap narrow"><p class="eyebrow"><%= t.county %> · Florida</p><h1>Custom Home Builder &amp; Renovation Contractor in <%= t.name %>, FL</h1><p class="lede">Design-build, ground-up custom homes and whole-home renovations in <%= t.name %> — planned around local permitting, with clear budgets and one accountable principal.</p>
+<div class="hero-actions"><a class="btn btn-brass" href="/contact">Start a <%= t.name %> Project</a><a class="btn btn-outline" href="<%= site.phoneHref %>"><%= site.phone %></a></div></div></section>
+<section class="section"><div class="wrap split">
+  <div>
+    <h2>Building in <%= t.name %></h2>
+    <% t.intro.forEach(p => { %><p><%= p %></p><% }) %>
+    <h2>What to know before you build or renovate in <%= t.name %></h2>
+    <ul class="checks"><% t.considerations.forEach(c => { %><li><%= c %></li><% }) %></ul>
+    <h3>Neighborhoods we serve in <%= t.name %></h3>
+    <ul class="pills"><% t.neighborhoods.forEach(n => { %><li><%= n %></li><% }) %></ul>
+  </div>
+  <aside class="side">
+    <div class="side-box form-box"><h3>Plan your <%= t.name %> project</h3><%- include('partials/lead-form', {preTown: t.name}) %></div>
+  </aside>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Services in <%= t.name %></p><h2>What we build in <%= t.name %>, FL</h2></div>
+  <div class="cards"><% services.forEach(s => { %>
+    <a class="card" href="/services/<%= s.slug %>"><h3><%= s.name %> in <%= t.name %></h3><p><%= s.short %></p><span class="link-arrow"><%= s.name %></span></a>
+  <% }) %></div>
+</div></section>
+<section class="section"><div class="wrap split">
+  <%- include('partials/img', {k: ['kitchen-1','living-1','primary-bath-1','main-area-1','kitchen-4','hall-bath-1','living-2'][towns.indexOf(t) % 7]}) %>
+  <div><p class="eyebrow">Recent work</p><h2>The Marlberry Residence</h2><p><%= projects.featured.summary %> It's the kind of transformation many <%= t.name %> homeowners are weighing right now.</p><a class="btn btn-dark" href="/portfolio/marlberry-residence">See the project</a></div>
+</div></section>
+<%- include('partials/faq', {faqs: t.faqs.concat([['What services does Due North Co. offer in ' + t.name + '?', 'Design-build, custom home construction, spec homes, whole-home renovations, kitchen and bathroom remodeling, construction management, and acquisitions and development.'], ['How do I get started on a project in ' + t.name + '?', 'Call ' + site.phone + ' or send the form on this page. We start with a conversation about your property, goals and budget, then a site visit.']]), heading: 'Building in ' + t.name + ': FAQs'}) %>
+<section class="section nearby"><div class="wrap"><h2>Nearby areas we serve</h2><ul class="pills links"><% t.nearby.forEach(n => { const nt = townBySlug[n]; if (nt) { %><li><a href="/service-areas/<%= nt.slug %>"><%= nt.name %>, FL</a></li><% } }) %><li><a href="/service-areas">All service areas</a></li></ul></div></section>
+<%- include('partials/cta', {ctaHead: 'Planning a project in ' + t.name + '?'}) %><%- include('partials/footer') %>

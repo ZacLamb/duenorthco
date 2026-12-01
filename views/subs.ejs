@@ -1,0 +1,17 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Subcontractors','/subcontractors']]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Trade partners</p><h1>Subcontractors &amp; trade partners</h1><p class="lede">We're always looking for qualified South Florida subcontractors who take pride in their work. Submit your company information to be considered for current and future Due North Co. projects. We review submissions as project needs come up and reach out when there's a fit.</p></div></section>
+<section class="section"><div class="wrap narrow">
+  <% if (sent) { %><div class="notice">Thanks — your company information was received.</div><% } %>
+  <form class="lead-form" method="post" action="/api/lead">
+    <input type="hidden" name="form_type" value="subcontractor"><input type="hidden" name="page" value="/subcontractors">
+    <div class="hp" aria-hidden="true"><label>Website <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="grid2"><label>Company name<input name="company" required></label><label>Trade<input name="trade" required placeholder="e.g. framing, electrical, tile"></label></div>
+    <div class="grid2"><label>Contact name<input name="name" required></label><label>Phone<input name="phone" type="tel" required></label></div>
+    <label>Email<input name="email" type="email" required></label>
+    <label>License #, service area, years in business, references<textarea name="message" rows="4"></textarea></label>
+    <p class="fine">Please email your Certificate of Insurance and W-9 to <a href="mailto:<%= site.email %>?subject=COI%20%2F%20W-9"><%= site.email %></a> with your company name in the subject line.</p>
+    <button class="btn btn-brass btn-block" type="submit">Submit Company Information</button>
+  </form>
+</div></section>
+<%- include('partials/footer') %>

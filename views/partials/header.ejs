@@ -1,0 +1,20 @@
+<header class="site-header" id="top">
+  <div class="wrap nav-row">
+    <a class="logo" href="/" aria-label="Due North Co. home"><%- include('logo') %><span class="logo-word">Due North <em>Co.</em></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li class="has-menu"><a href="/services">Services</a>
+          <ul class="menu"><% services.forEach(s => { %><li><a href="/services/<%= s.slug %>"><%= s.name %></a></li><% }) %></ul></li>
+        <li class="has-menu"><a href="/service-areas">Service Areas</a>
+          <ul class="menu menu-cols"><% towns.forEach(t => { %><li><a href="/service-areas/<%= t.slug %>"><%= t.name %></a></li><% }) %></ul></li>
+        <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/resources">Resources</a></li>
+        <li><a href="/subcontractors">Subcontractors</a></li>
+      </ul>
+      <div class="nav-cta"><a class="phone" href="<%= site.phoneHref %>"><%= site.phone %></a><a class="btn btn-brass" href="/contact">Start a Project</a></div>
+    </nav>
+  </div>
+</header>
+<main id="main">

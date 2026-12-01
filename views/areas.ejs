@@ -1,0 +1,12 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Service Areas','/service-areas']]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Service areas</p><h1>Building across northern Palm Beach &amp; Martin counties</h1><p class="lede">From our Jupiter office we build custom homes, run whole-home renovations and develop residential projects up and down the coast. Every town has its own permits, design rules and coastal conditions — choose yours to see how we approach it.</p></div></section>
+<section class="section"><div class="wrap">
+  <% ['Palm Beach County', 'Martin County'].forEach(c => { %>
+  <h2 class="county"><%= c %></h2>
+  <div class="area-cards"><% towns.filter(t => t.county === c).forEach(t => { %>
+    <a class="area-card" href="/service-areas/<%= t.slug %>"><h3><%= t.name %>, FL</h3><p><%= t.intro[0].split('. ')[0] %>.</p><span class="link-arrow">Building in <%= t.name %></span></a>
+  <% }) %></div>
+  <% }) %>
+</div></section>
+<%- include('partials/cta') %><%- include('partials/footer') %>

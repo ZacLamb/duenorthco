@@ -1,0 +1,16 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Contact','/contact']]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Contact</p><h1>Let's build something great together</h1><p class="lede">Tell us about your lot, your home or the deal you're evaluating. You'll hear back from our principal — not a call center.</p></div></section>
+<section class="section"><div class="wrap split">
+  <div>
+    <% if (sent) { %><div class="notice">Thanks — your request is in. We'll be in touch within one business day.</div><% } %>
+    <%- include('partials/lead-form') %>
+  </div>
+  <aside class="side"><div class="side-box">
+    <h3>Due North Co.</h3>
+    <p><a class="big" href="<%= site.phoneHref %>"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+    <address><%= site.street %><br><%= site.city %>, <%= site.region %> <%= site.zip %></address>
+    <h3>Serving</h3><p><% towns.forEach((t, i) => { %><a href="/service-areas/<%= t.slug %>"><%= t.name %></a><%= i < towns.length - 1 ? ', ' : '' %><% }) %></p>
+  </div></aside>
+</div></section>
+<%- include('partials/footer') %>

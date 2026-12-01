@@ -1,0 +1,7 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Resources','/resources']]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Resource center</p><h1>Guides for building &amp; renovating in South Florida</h1></div></section>
+<section class="section"><div class="wrap narrow"><% articles.slice().reverse().forEach(a => { %>
+  <article class="post-card"><time datetime="<%= a.date %>"><%= new Date(a.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'}) %></time><h2><a href="/resources/<%= a.slug %>"><%= a.title %></a></h2><p><%= a.description %></p><a class="link-arrow" href="/resources/<%= a.slug %>">Read the guide</a></article>
+<% }) %></div></section>
+<%- include('partials/cta') %><%- include('partials/footer') %>

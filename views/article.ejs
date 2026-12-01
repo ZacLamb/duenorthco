@@ -1,0 +1,11 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Resources','/resources'],[a.title, '/resources/' + a.slug]]}) %>
+<article>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Resource center · <time datetime="<%= a.date %>"><%= new Date(a.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'}) %></time></p><h1><%= a.title %></h1><p class="lede"><%= a.description %></p><p class="byline">By <a href="/about"><%= site.principal %></a>, Principal</p></div></section>
+<section class="section prose"><div class="wrap narrow">
+  <% a.sections.forEach(sec => { %><h2><%= sec[0] %></h2><%- sec[1] %><% }) %>
+  <div class="related"><h3>Related</h3><ul class="pills links"><% a.services.forEach(sl => { %><li><a href="/services/<%= sl %>"><%= svcBySlug[sl].name %></a></li><% }) %><% a.towns.forEach(tl => { %><li><a href="/service-areas/<%= tl %>"><%= townBySlug[tl].name %>, FL</a></li><% }) %></ul></div>
+</div></section>
+</article>
+<%- include('partials/faq', {faqs: a.faqs, heading: 'Quick answers'}) %>
+<%- include('partials/cta') %><%- include('partials/footer') %>

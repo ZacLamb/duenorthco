@@ -1,0 +1,13 @@
+<%- include('partials/head') %><%- include('partials/header') %>
+<%- include('partials/crumbs', {items: [['Home','/'],['Portfolio','/portfolio']]}) %>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Portfolio</p><h1>Custom homes &amp; renovations</h1><p class="lede">A selection of residences built and renovated by Due North Co. and our principal — from coastal-modern renovations in Jupiter to transitional new construction.</p></div></section>
+<section class="section"><div class="wrap">
+  <a class="feature-card" href="/portfolio/marlberry-residence">
+    <%- include('partials/img', {k: 'kitchen-1'}) %>
+    <div><p class="eyebrow">Featured · <%= projects.featured.location %></p><h2><%= projects.featured.name %></h2><p><%= projects.featured.summary %></p><span class="link-arrow">View project</span></div>
+  </a>
+  <h2 class="mt">More residences</h2>
+  <div class="cards c3"><% projects.others.forEach(o => { %><div class="card static proj"><h3><%= o.name %></h3><p><%= o.style %></p></div><% }) %></div>
+  <p class="muted">Full photo galleries for these projects are being added. <a href="/contact">Ask us</a> to see more work similar to yours.</p>
+</div></section>
+<%- include('partials/cta') %><%- include('partials/footer') %>
