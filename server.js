@@ -44,8 +44,9 @@ function photo(key) {
 const svcBySlug = Object.fromEntries(services.map(s => [s.slug, s]));
 const townBySlug = Object.fromEntries(towns.map(t => [t.slug, t]));
 const year = new Date().getFullYear();
+const assetVersion = (process.env.RAILWAY_GIT_COMMIT_SHA || String(Date.now())).slice(0, 8);
 
-app.locals = Object.assign(app.locals, { site, services, towns, projects, articles, photo, svcBySlug, townBySlug, year });
+app.locals = Object.assign(app.locals, { site, services, towns, projects, articles, photo, svcBySlug, townBySlug, year, assetVersion });
 
 // ---------- schema helpers ----------
 const business = {
